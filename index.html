@@ -17,108 +17,79 @@ body{
 }
 button,input,textarea{font:inherit}
 button{
- border:0;
- border-radius:16px;
- padding:12px 18px;
- background:#eac9df;
- color:#594b5d;
- cursor:pointer;
+ border:0;border-radius:16px;padding:12px 18px;
+ background:#eac9df;color:#594b5d;cursor:pointer;
 }
 button:active{transform:scale(.97)}
 .hidden{display:none!important}
 .screen{min-height:100vh;padding:25px 18px}
-.center{
- display:flex;align-items:center;
- justify-content:center;text-align:center;
-}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
 .panel{
- background:#fff;
- border:1px solid #f1dce9;
- border-radius:24px;
- padding:24px;
+ background:#fff;border:1px solid #f1dce9;
+ border-radius:24px;padding:24px;
  box-shadow:0 8px 25px #d9b8cc30;
 }
 input,textarea{
- width:100%;padding:13px;
- border:1px solid #ead5e3;
- border-radius:13px;
- background:#fffafd;
- margin:8px 0;
- color:#594b5d;
+ width:100%;padding:13px;border:1px solid #ead5e3;
+ border-radius:13px;background:#fffafd;
+ margin:8px 0;color:#594b5d;
 }
 h1,h2,h3{color:#9c7093}
 .small{font-size:13px;color:#9b8998}
 #home{max-width:700px;margin:auto}
-.top{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin-top:18px;
-}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
 .tile{
- background:#fff;
- padding:20px 12px;
- border-radius:20px;
- text-align:center;
- border:1px solid #f0dce9;
- cursor:pointer;
+ background:#fff;padding:20px 12px;border-radius:20px;
+ text-align:center;border:1px solid #f0dce9;cursor:pointer;
 }
 .tile span{display:block;font-size:27px;margin-bottom:8px}
 .section{margin-top:18px}
-#calendar{
- display:grid;
- grid-template-columns:repeat(7,minmax(0,1fr));
- gap:5px;margin-top:12px;
-}
-.day{
- background:#fff5fa;
- border-radius:10px;
- text-align:center;
- padding:10px 0;
- font-size:13px;
- min-width:0;
-}
+#calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.day{background:#fff5fa;border-radius:10px;text-align:center;padding:10px 0;font-size:13px;min-width:0}
 .today{background:#dcb8d7;color:#fff}
-.calendar-head{
- display:flex;justify-content:space-between;
- align-items:center;gap:8px;
-}
-.note{
- background:#fff8fc;padding:13px;
- border-radius:14px;margin:8px 0;
-}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note{background:#fff8fc;padding:13px;border-radius:14px;margin:8px 0}
 </style>
 </head>
 
 <body>
 
-<!-- INTRO -->
+<!-- NAME INTRO -->
 <div id="intro" class="screen center">
  <div class="panel" style="max-width:390px;width:100%">
   <div style="font-size:65px">🌷</div>
-  <h1 id="greeting">Good afternoon, Ms. Iziah!</h1>
-  <p>Welcome to your little study space.</p>
-  <p class="small">Your notes, plans, and little achievements live here.</p>
-  <button onclick="showLogin()" style="width:100%">ENTER ✨</button>
+  <h1 id="greeting">Welcome to Iziahchan Notes!</h1>
+  <p id="introText">What should I call you?</p>
+
+  <div id="nameSetup">
+   <input id="userName" type="text" placeholder="Enter your name" maxlength="40">
+   <button onclick="saveNameAndContinue()" style="width:100%">ENTER ✨</button>
+  </div>
+
+  <div id="returnEntry" class="hidden">
+   <p class="small">Your little study space is ready.</p>
+   <button onclick="showLogin()" style="width:100%">ENTER ✨</button>
+   <button onclick="changeName()" style="margin-top:10px;background:#fff0f7">Change name</button>
+  </div>
+
+  <p class="small">Your notes, plans, and little achievements live here. ♡</p>
  </div>
 </div>
 
-<!-- LOGIN -->
+<!-- PIN LOGIN -->
 <div id="login" class="screen center hidden">
  <div class="panel" style="max-width:390px;width:100%">
   <div style="font-size:55px">🔐</div>
-  <h2>Welcome back, Madam!</h2>
+  <h2 id="loginHeading">Welcome back!</h2>
   <p class="small">Please enter your PIN to continue.</p>
   <input id="pin" type="password" inputmode="numeric" placeholder="Enter your PIN">
   <button onclick="login()" style="width:100%">UNLOCK ♡</button>
-  <p class="small" id="loginMessage">First time? Your default PIN is 1234.</p>
+  <p class="small" id="loginMessage">Default PIN: 1234</p>
  </div>
 </div>
 
-<!-- HOME -->
+<!-- DASHBOARD -->
 <div id="dashboard" class="screen hidden">
  <div id="home">
   <div class="top">
@@ -126,12 +97,15 @@ h1,h2,h3{color:#9c7093}
     <p class="small">YOUR LITTLE SPACE ♡</p>
     <h1>Iziahchan Notes 🌸</h1>
    </div>
-   <button onclick="logout()">🔒</button>
+   <div>
+    <button onclick="openSection('settings')">⚙️</button>
+    <button onclick="logout()">🔒</button>
+   </div>
   </div>
 
   <div class="panel section">
    <p class="small">A LITTLE REMINDER</p>
-   <h2>You are doing just fine, Iziah!</h2>
+   <h2 id="homeGreeting">You are doing just fine!</h2>
    <p>One page, one task, one day at a time. ♡</p>
   </div>
 
@@ -159,7 +133,7 @@ h1,h2,h3{color:#9c7093}
  </div>
 </div>
 
-<!-- GENERAL SECTIONS -->
+<!-- WORKSPACE -->
 <div id="workspace" class="screen hidden">
  <div style="max-width:700px;margin:auto">
   <button onclick="goHome()">← HOME</button>
@@ -170,231 +144,605 @@ h1,h2,h3{color:#9c7093}
 
 <script>
 const $=id=>document.getElementById(id);
+
 let currentMonth=new Date().getMonth();
 let currentYear=new Date().getFullYear();
+
+function getUserName(){
+ return localStorage.getItem('iziahName')||'Master';
+}
+
+function updateGreetings(){
+ const name=getUserName();
+ const hour=new Date().getHours();
+ const greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+
+ $('greeting').textContent=greeting+', '+name+'!';
+ $('homeGreeting').textContent='You are doing just fine, '+name+'!';
+ $('loginHeading').textContent='Welcome back, '+name+'!';
+}
+
+function initializeIntro(){
+ const savedName=localStorage.getItem('iziahName');
+
+ if(savedName){
+  $('nameSetup').classList.add('hidden');
+  $('returnEntry').classList.remove('hidden');
+  $('introText').textContent='Welcome back, '+savedName+'!';
+  updateGreetings();
+ }else{
+  $('nameSetup').classList.remove('hidden');
+  $('returnEntry').classList.add('hidden');
+  $('greeting').textContent='Welcome to Iziahchan Notes!';
+  $('introText').textContent='What should I call you?';
+ }
+}
+
+function saveNameAndContinue(){
+ const name=$('userName').value.trim();
+
+ if(!name){
+  alert('Please enter your name first. ♡');
+  return;
+ }
+
+ localStorage.setItem('iziahName',name);
+ updateGreetings();
+
+ $('intro').classList.add('hidden');
+ $('login').classList.remove('hidden');
+ $('pin').focus();
+}
+
+function changeName(){
+ $('nameSetup').classList.remove('hidden');
+ $('returnEntry').classList.add('hidden');
+ $('introText').textContent='Enter your new name!';
+ $('userName').value=getUserName();
+}
 
 function showLogin(){
  $('intro').classList.add('hidden');
  $('login').classList.remove('hidden');
+ updateGreetings();
 }
+
 function login(){
  const pin=$('pin').value;
- if(pin===(localStorage.getItem('iziahPin')||'YOURPIN')){
+ const savedPin=localStorage.getItem('iziahPin')||'1234';
+
+ if(pin===savedPin){
   $('login').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
   $('pin').value='';
+  updateGreetings();
   welcomeSound();
  }else{
   $('loginMessage').textContent='Incorrect PIN. Please try again.';
  }
 }
+
 function logout(){
  $('dashboard').classList.add('hidden');
  $('workspace').classList.add('hidden');
- $('login').classList.remove('hidden');
+ $('login').classList.add('hidden');
+ $('intro').classList.remove('hidden');
+ $('pin').value='';
+ initializeIntro();
 }
+
 function welcomeSound(){
  try{
   const ctx=new(window.AudioContext||window.webkitAudioContext)();
+
   [523.25,659.25].forEach((frequency,i)=>{
    const osc=ctx.createOscillator();
    const gain=ctx.createGain();
+
    osc.frequency.value=frequency;
-   osc.connect(gain);gain.connect(ctx.destination);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+
    gain.gain.setValueAtTime(.001,ctx.currentTime+i*.18);
    gain.gain.linearRampToValueAtTime(.12,ctx.currentTime+i*.18+.04);
    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.18+.45);
+
    osc.start(ctx.currentTime+i*.18);
    osc.stop(ctx.currentTime+i*.18+.5);
   });
+
   if('speechSynthesis' in window){
    setTimeout(()=>{
     const msg=new SpeechSynthesisUtterance(
-     'Welcome, Madam. Your notes are ready. Please make sure you review them regularly. Thank you!'
+     'Welcome, '+getUserName()+'. Master, your notes are ready. Please make sure you review them regularly. Thank you!'
     );
-    msg.rate=.9;msg.pitch=1.05;
+
+    msg.rate=.9;
+    msg.pitch=1.05;
     speechSynthesis.speak(msg);
    },550);
   }
  }catch(e){}
 }
+
 function drawCalendar(){
  const first=new Date(currentYear,currentMonth,1).getDay();
  const count=new Date(currentYear,currentMonth+1,0).getDate();
- $('monthLabel').textContent=new Date(currentYear,currentMonth).toLocaleDateString('en',{month:'long',year:'numeric'});
+
+ $('monthLabel').textContent=new Date(currentYear,currentMonth)
+  .toLocaleDateString('en',{month:'long',year:'numeric'});
+
  const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
- $('calendar').innerHTML=names.map(x=>`<div class="day small">${x}</div>`).join('');
- for(let i=0;i<first;i++)$('calendar').innerHTML+='<div></div>';
+
+ $('calendar').innerHTML=names.map(x=>
+  `<div class="day small">${x}</div>`
+ ).join('');
+
+ for(let i=0;i<first;i++){
+  $('calendar').innerHTML+='<div></div>';
+ }
+
  for(let d=1;d<=count;d++){
   const now=new Date();
-  const isToday=d===now.getDate()&&currentMonth===now.getMonth()&&currentYear===now.getFullYear();
-  $('calendar').innerHTML+=`<div class="day ${isToday?'today':''}">${d}</div>`;
+  const isToday=d===now.getDate()&&
+   currentMonth===now.getMonth()&&
+   currentYear===now.getFullYear();
+
+  $('calendar').innerHTML+=
+   `<div class="day ${isToday?'today':''}">${d}</div>`;
  }
 }
+
 function changeMonth(amount){
  currentMonth+=amount;
- if(currentMonth<0){currentMonth=11;currentYear--}
- if(currentMonth>11){currentMonth=0;currentYear++}
+
+ if(currentMonth<0){
+  currentMonth=11;
+  currentYear--;
+ }
+
+ if(currentMonth>11){
+  currentMonth=0;
+  currentYear++;
+ }
+
  drawCalendar();
 }
+
 function openSection(name){
  $('dashboard').classList.add('hidden');
  $('workspace').classList.remove('hidden');
+
  const titles={
- notes:'My Notes 📚',diary:'My Diary 📔',planner:'My Planner 🗓️',
- grades:'Grade Lister 🎓',savings:'Savings Tracker 🐷',
- love:'Love Life 💗',profile:'Student Profile 👩🏻',
- music:'Cozy Music 🎧',photobooth:'Photo Booth 📸',meow:'Meow AI 🐈'
+  notes:'My Notes 📚',
+  diary:'My Diary 📔',
+  planner:'My Planner 🗓️',
+  grades:'Grade Lister 🎓',
+  savings:'Savings Tracker 🐷',
+  love:'Love Life 💗',
+  profile:'Student Profile 👩🏻',
+  music:'Cozy Music 🎧',
+  photobooth:'Photo Booth 📸',
+  meow:'Meow AI 🐈',
+  settings:'Settings ⚙️'
  };
+
  $('sectionTitle').textContent=titles[name];
+
  const content=$('sectionContent');
  content.innerHTML='';
- if(name==='notes'){
-  content.innerHTML=`<h3>Create a note</h3><input id="noteTitle" placeholder="Subject or note title"><textarea id="noteText" placeholder="Write your notes here..."></textarea><input type="file" id="noteFile" accept="image/*,.pdf"><button onclick="saveNote()">Save note ♡</button><div id="noteList"></div>`;
+
+ if(name==='settings'){
+  content.innerHTML=`
+   <h3>Change your name ♡</h3>
+   <input id="updatedName" placeholder="Enter your name" value="${safe(getUserName())}">
+   <button onclick="updateName()">Save name</button>
+
+   <hr style="border:0;border-top:1px solid #f1dce9;margin:22px 0">
+
+   <h3>Change your PIN 🔐</h3>
+   <p class="small">Choose a new PIN with 4 to 8 numbers.</p>
+   <input id="oldPin" type="password" inputmode="numeric" placeholder="Current PIN">
+   <input id="newPin" type="password" inputmode="numeric" placeholder="New PIN">
+   <input id="confirmPin" type="password" inputmode="numeric" placeholder="Confirm new PIN">
+   <button onclick="changePin()">Save new PIN ♡</button>
+   <p id="pinMessage"></p>`;
+ }else if(name==='notes'){
+  content.innerHTML=`
+   <h3>Create a note</h3>
+   <input id="noteTitle" placeholder="Subject or note title">
+   <textarea id="noteText" placeholder="Write your notes here..."></textarea>
+   <input type="file" id="noteFile" accept="image/*,.pdf">
+   <button onclick="saveNote()">Save note ♡</button>
+   <div id="noteList"></div>`;
   showNotes();
  }else if(name==='diary'){
-  content.innerHTML=`<h3>Dear Diary...</h3><textarea id="diaryText" placeholder="Write about your day..."></textarea><button onclick="saveDiary()">Save entry ♡</button><div id="diaryList"></div>`;
+  content.innerHTML=`
+   <h3>Dear Diary...</h3>
+   <textarea id="diaryText" placeholder="Write about your day..."></textarea>
+   <button onclick="saveDiary()">Save entry ♡</button>
+   <div id="diaryList"></div>`;
   showDiary();
  }else if(name==='planner'){
-  content.innerHTML=`<h3>My tasks</h3><input id="taskText" placeholder="What do you need to do?"><input id="taskDate" type="date"><button onclick="saveTask()">Add task +</button><div id="taskList"></div>`;
+  content.innerHTML=`
+   <h3>My tasks</h3>
+   <input id="taskText" placeholder="What do you need to do?">
+   <input id="taskDate" type="date">
+   <button onclick="saveTask()">Add task +</button>
+   <div id="taskList"></div>`;
   showTasks();
  }else if(name==='grades'){
-  content.innerHTML=`<h3>Grade calculator</h3><input id="subject" placeholder="Subject"><input id="grade" type="number" step=".01" placeholder="Grade"><input id="units" type="number" placeholder="Units"><button onclick="saveGrade()">Add grade</button><div id="gradeList"></div><p id="gwa"></p>`;
+  content.innerHTML=`
+   <h3>Grade calculator</h3>
+   <input id="subject" placeholder="Subject">
+   <input id="grade" type="number" step=".01" placeholder="Grade">
+   <input id="units" type="number" placeholder="Units">
+   <button onclick="saveGrade()">Add grade</button>
+   <div id="gradeList"></div>
+   <p id="gwa"></p>`;
   showGrades();
  }else if(name==='savings'){
-  content.innerHTML=`<h3>My savings</h3><input id="goal" type="number" placeholder="Savings goal"><input id="amount" type="number" placeholder="Amount to add"><button onclick="saveMoney()">Add savings</button><div id="moneyList"></div><p id="totalMoney"></p>`;
+  content.innerHTML=`
+   <h3>My savings</h3>
+   <input id="goal" type="number" placeholder="Savings goal">
+   <input id="amount" type="number" placeholder="Amount to add">
+   <button onclick="saveMoney()">Add savings</button>
+   <div id="moneyList"></div>
+   <p id="totalMoney"></p>`;
   showMoney();
  }else if(name==='love'){
-  content.innerHTML=`<h3>Our special dates ♡</h3><label>Anniversary</label><input id="anniversary" type="date"><label>First meeting</label><input id="firstMeeting" type="date"><button onclick="saveLove()">Save dates</button><p id="loveResult"></p>`;
+  content.innerHTML=`
+   <h3>Our special dates ♡</h3>
+   <label>Anniversary</label>
+   <input id="anniversary" type="date">
+   <label>First meeting</label>
+   <input id="firstMeeting" type="date">
+   <button onclick="saveLove()">Save dates</button>
+   <p id="loveResult"></p>`;
+
   $('anniversary').value=localStorage.getItem('anniversary')||'';
   $('firstMeeting').value=localStorage.getItem('firstMeeting')||'';
   showLove();
  }else if(name==='profile'){
-  content.innerHTML=`<h3>Student information</h3><input id="fullName" placeholder="Full name"><input id="studentId" placeholder="BU Student ID"><input id="email" placeholder="BU Email"><input id="course" placeholder="Course, year and section"><label>Profile photo</label><input id="profilePhoto" type="file" accept="image/*"><label>Upload COR</label><input id="cor" type="file" accept="image/*,.pdf"><button onclick="saveProfile()">Save profile</button><p id="profileResult"></p>`;
-  ['fullName','studentId','email','course'].forEach(id=>$(id).value=localStorage.getItem(id)||'');
+  content.innerHTML=`
+   <h3>Student information</h3>
+   <input id="fullName" placeholder="Full name">
+   <input id="studentId" placeholder="BU Student ID">
+   <input id="email" placeholder="BU Email">
+   <input id="course" placeholder="Course, year and section">
+   <label>Profile photo</label>
+   <input id="profilePhoto" type="file" accept="image/*">
+   <label>Upload COR</label>
+   <input id="cor" type="file" accept="image/*,.pdf">
+   <button onclick="saveProfile()">Save profile</button>
+   <p id="profileResult"></p>`;
+
+  ['fullName','studentId','email','course'].forEach(id=>{
+   $(id).value=localStorage.getItem(id)||'';
+  });
  }else if(name==='music'){
-  content.innerHTML=`<h3>Cozy corner ☁️</h3><p>Choose an audio file saved on your phone.</p><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls style="width:100%"></audio>`;
-  $('audioFile').onchange=e=>{if(e.target.files[0])$('player').src=URL.createObjectURL(e.target.files[0])};
+  content.innerHTML=`
+   <h3>Cozy corner ☁️</h3>
+   <p>Choose an audio file saved on your phone.</p>
+   <input id="audioFile" type="file" accept="audio/*">
+   <audio id="player" controls style="width:100%"></audio>`;
+
+  $('audioFile').onchange=e=>{
+   if(e.target.files[0]){
+    $('player').src=URL.createObjectURL(e.target.files[0]);
+   }
+  };
  }else if(name==='photobooth'){
-  content.innerHTML=`<h3>Photo Booth</h3><video id="camera" autoplay playsinline style="width:100%;border-radius:15px"></video><button onclick="startCamera()">Open camera</button><button onclick="takePhoto()">Take photo</button><canvas id="canvas" style="width:100%"></canvas><div id="photos"></div>`;
+  content.innerHTML=`
+   <h3>Photo Booth</h3>
+   <video id="camera" autoplay playsinline style="width:100%;border-radius:15px"></video>
+   <button onclick="startCamera()">Open camera</button>
+   <button onclick="takePhoto()">Take photo</button>
+   <canvas id="canvas" style="width:100%"></canvas>
+   <div id="photos"></div>`;
  }else if(name==='meow'){
-  content.innerHTML=`<h3>Meow! I'm your calico helper 🐈</h3><p class="small">A simple offline helper, not a full AI model.</p><input id="question" placeholder="Ask me something..."><button onclick="askMeow()">Ask Meow</button><p id="answer"></p>`;
+  content.innerHTML=`
+   <h3>Meow! I'm your calico helper 🐈</h3>
+   <p class="small">A simple offline helper, not a full AI model.</p>
+   <input id="question" placeholder="Ask me something...">
+   <button onclick="askMeow()">Ask Meow</button>
+   <p id="answer"></p>`;
  }
 }
+
+function updateName(){
+ const name=$('updatedName').value.trim();
+
+ if(!name){
+  alert('Please enter a name.');
+  return;
+ }
+
+ localStorage.setItem('iziahName',name);
+ updateGreetings();
+ alert('Your name has been updated! ♡');
+}
+
+function changePin(){
+ const oldPin=$('oldPin').value;
+ const newPin=$('newPin').value;
+ const confirmPin=$('confirmPin').value;
+ const savedPin=localStorage.getItem('iziahPin')||'1234';
+
+ if(oldPin!==savedPin){
+  $('pinMessage').textContent='Incorrect current PIN.';
+  return;
+ }
+
+ if(!/^[0-9]{4,8}$/.test(newPin)){
+  $('pinMessage').textContent='Your new PIN must be 4 to 8 numbers.';
+  return;
+ }
+
+ if(newPin!==confirmPin){
+  $('pinMessage').textContent='PINs do not match.';
+  return;
+ }
+
+ localStorage.setItem('iziahPin',newPin);
+ $('pinMessage').textContent='PIN successfully changed! ♡';
+
+ $('oldPin').value='';
+ $('newPin').value='';
+ $('confirmPin').value='';
+}
+
 function goHome(){
  $('workspace').classList.add('hidden');
  $('dashboard').classList.remove('hidden');
 }
-function getData(k){return JSON.parse(localStorage.getItem(k)||'[]')}
-function putData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+
+function getData(k){
+ return JSON.parse(localStorage.getItem(k)||'[]');
+}
+
+function putData(k,v){
+ localStorage.setItem(k,JSON.stringify(v));
+}
+
 function saveNote(){
- const title=$('noteTitle').value,text=$('noteText').value;
+ const title=$('noteTitle').value;
+ const text=$('noteText').value;
+
  if(!title&&!text)return;
+
  const notes=getData('notes');
  notes.push({title,text});
- putData('notes',notes);showNotes();
- $('noteTitle').value='';$('noteText').value='';
+
+ putData('notes',notes);
+ showNotes();
+
+ $('noteTitle').value='';
+ $('noteText').value='';
 }
+
 function showNotes(){
- const el=$('noteList');if(!el)return;
- el.innerHTML=getData('notes').map(n=>`<div class="note"><b>${safe(n.title)}</b><p>${safe(n.text)}</p></div>`).join('');
+ const el=$('noteList');
+ if(!el)return;
+
+ el.innerHTML=getData('notes').map(n=>
+  `<div class="note"><b>${safe(n.title)}</b><p>${safe(n.text)}</p></div>`
+ ).join('');
 }
+
 function saveDiary(){
- const entries=getData('diary');entries.push({date:new Date().toLocaleDateString(),text:$('diaryText').value});
- putData('diary',entries);showDiary();$('diaryText').value='';
+ const entries=getData('diary');
+
+ entries.push({
+  date:new Date().toLocaleDateString(),
+  text:$('diaryText').value
+ });
+
+ putData('diary',entries);
+ showDiary();
+ $('diaryText').value='';
 }
+
 function showDiary(){
- const el=$('diaryList');if(!el)return;
- el.innerHTML=getData('diary').map(x=>`<div class="note"><b>${safe(x.date)}</b><p>${safe(x.text)}</p></div>`).join('');
+ const el=$('diaryList');
+ if(!el)return;
+
+ el.innerHTML=getData('diary').map(x=>
+  `<div class="note"><b>${safe(x.date)}</b><p>${safe(x.text)}</p></div>`
+ ).join('');
 }
+
 function saveTask(){
- const tasks=getData('tasks');tasks.push({text:$('taskText').value,date:$('taskDate').value});
- putData('tasks',tasks);showTasks();$('taskText').value='';
+ const tasks=getData('tasks');
+
+ tasks.push({
+  text:$('taskText').value,
+  date:$('taskDate').value
+ });
+
+ putData('tasks',tasks);
+ showTasks();
+ $('taskText').value='';
 }
+
 function showTasks(){
- const el=$('taskList');if(!el)return;
- el.innerHTML=getData('tasks').map(x=>`<div class="note">${safe(x.text)} <span class="small">${safe(x.date)}</span></div>`).join('');
+ const el=$('taskList');
+ if(!el)return;
+
+ el.innerHTML=getData('tasks').map(x=>
+  `<div class="note">${safe(x.text)} <span class="small">${safe(x.date)}</span></div>`
+ ).join('');
 }
+
 function saveGrade(){
- const grades=getData('grades');grades.push({subject:$('subject').value,grade:Number($('grade').value),units:Number($('units').value)});
- putData('grades',grades);showGrades();
-}
-function showGrades(){
- const el=$('gradeList');if(!el)return;
  const grades=getData('grades');
- el.innerHTML=grades.map(x=>`<div class="note">${safe(x.subject)}: ${x.grade} (${x.units} units)</div>`).join('');
+
+ grades.push({
+  subject:$('subject').value,
+  grade:Number($('grade').value),
+  units:Number($('units').value)
+ });
+
+ putData('grades',grades);
+ showGrades();
+}
+
+function showGrades(){
+ const el=$('gradeList');
+ if(!el)return;
+
+ const grades=getData('grades');
+
+ el.innerHTML=grades.map(x=>
+  `<div class="note">${safe(x.subject)}: ${x.grade} (${x.units} units)</div>`
+ ).join('');
+
  const units=grades.reduce((a,x)=>a+x.units,0);
- const gwa=units?grades.reduce((a,x)=>a+x.grade*x.units,0)/units:0;
- $('gwa').textContent=units?'Weighted average: '+gwa.toFixed(2):'';
+
+ const gwa=units?
+  grades.reduce((a,x)=>a+x.grade*x.units,0)/units:0;
+
+ $('gwa').textContent=units?
+  'Weighted average: '+gwa.toFixed(2):'';
 }
+
 function saveMoney(){
- const list=getData('money');list.push(Number($('amount').value)||0);
- putData('money',list);showMoney();$('amount').value='';
+ const list=getData('money');
+
+ list.push(Number($('amount').value)||0);
+
+ putData('money',list);
+ showMoney();
+
+ $('amount').value='';
 }
+
 function showMoney(){
- const el=$('moneyList');if(!el)return;
- const total=getData('money').reduce((a,b)=>a+b,0);
- el.innerHTML=getData('money').map((x,i)=>`<div class="note">Deposit ${i+1}: ₱${x.toFixed(2)}</div>`).join('');
+ const el=$('moneyList');
+ if(!el)return;
+
+ const list=getData('money');
+ const total=list.reduce((a,b)=>a+b,0);
+
+ el.innerHTML=list.map((x,i)=>
+  `<div class="note">Deposit ${i+1}: ₱${x.toFixed(2)}</div>`
+ ).join('');
+
  $('totalMoney').textContent='Total savings: ₱'+total.toFixed(2);
 }
+
 function saveLove(){
  localStorage.setItem('anniversary',$('anniversary').value);
  localStorage.setItem('firstMeeting',$('firstMeeting').value);
  showLove();
 }
+
 function showLove(){
  const date=localStorage.getItem('anniversary');
+
  if(!date||!$('loveResult'))return;
+
  const start=new Date(date+'T00:00:00');
  const now=new Date();
+
  let years=now.getFullYear()-start.getFullYear();
  let months=now.getMonth()-start.getMonth();
  let days=now.getDate()-start.getDate();
- if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
- if(months<0){years--;months+=12}
- $('loveResult').textContent=`Together for ${years} years, ${months} months, and ${days} days. ♡`;
+
+ if(days<0){
+  months--;
+  days+=new Date(now.getFullYear(),now.getMonth(),0).getDate();
+ }
+
+ if(months<0){
+  years--;
+  months+=12;
+ }
+
+ $('loveResult').textContent=
+  `Together for ${years} years, ${months} months, and ${days} days. ♡`;
 }
+
 function saveProfile(){
- ['fullName','studentId','email','course'].forEach(id=>localStorage.setItem(id,$(id).value));
+ ['fullName','studentId','email','course'].forEach(id=>{
+  localStorage.setItem(id,$(id).value);
+ });
+
  $('profileResult').textContent='Profile saved on this device ♡';
 }
+
 async function startCamera(){
- try{$('camera').srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}
- catch(e){alert('Camera access is unavailable. Please check permission.')}
+ try{
+  $('camera').srcObject=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:'user'}
+  });
+ }catch(e){
+  alert('Camera access is unavailable. Please check permission.');
+ }
 }
+
 function takePhoto(){
- const v=$('camera'),c=$('canvas');
+ const v=$('camera');
+ const c=$('canvas');
+
  if(!v.videoWidth)return;
- c.width=v.videoWidth;c.height=v.videoHeight;
+
+ c.width=v.videoWidth;
+ c.height=v.videoHeight;
+
  c.getContext('2d').drawImage(v,0,0);
+
  const img=c.toDataURL('image/png');
- const a=document.createElement('a');a.href=img;a.download='iziahchan-photo.png';a.click();
+
+ const a=document.createElement('a');
+ a.href=img;
+ a.download='iziahchan-photo.png';
+ a.click();
 }
+
 function askMeow(){
  const q=$('question').value.toLowerCase();
+
  let answer='Meow! Keep learning one little step at a time. 🐾';
- if(q.includes('html'))answer='HTML creates the structure of a webpage!';
- else if(q.includes('css'))answer='CSS makes your webpage beautiful!';
- else if(q.includes('c++'))answer='C++ is a programming language. Remember your variables, conditions, loops, and functions!';
- else if(q.includes('study'))answer='Try studying one topic at a time, then take a short break. You can do it!';
- else if(q.includes('hello')||q.includes('hi'))answer='Meowww! Hello, Madam! 🐈';
+
+ if(q.includes('html')){
+  answer='HTML creates the structure of a webpage!';
+ }else if(q.includes('css')){
+  answer='CSS makes your webpage beautiful!';
+ }else if(q.includes('c++')){
+  answer='C++ is a programming language. Remember your variables, conditions, loops, and functions!';
+ }else if(q.includes('study')){
+  answer='Try studying one topic at a time, then take a short break. You can do it!';
+ }else if(q.includes('hello')||q.includes('hi')){
+  answer='Meowww! Hello, '+getUserName()+'! 🐈';
+ }
+
  $('answer').textContent=answer;
 }
+
 function safe(s){
- return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s||'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
 }
-const hour=new Date().getHours();
-$('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+', Ms. Iziah!';
+
+initializeIntro();
+updateGreetings();
 drawCalendar();
 </script>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("Offline setup:", error));
-  });
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js")
+   .catch(error=>console.log("Offline setup:",error));
+ });
 }
 </script>
+
 </body>
 </html>
