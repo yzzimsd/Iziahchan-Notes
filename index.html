@@ -1,41 +1,390 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8dce8"><title>Iziahchan Notes</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e8f1">
+<title>Iziahchan Notes</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:#594653;font:16px system-ui}header{padding:24px 18px;background:linear-gradient(135deg,#f8dce8,#e8ddfa);border-radius:0 0 28px 28px}h1{margin:0;font-size:25px}.sub{opacity:.75}.wrap{padding:16px;max-width:700px;margin:auto}.card{background:white;border:1px solid #f1dce7;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #9a668015}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:16px;border:0;border-radius:16px;background:#f9e9f0;color:#684e60;font-weight:650;text-align:left}.tile:nth-child(2n){background:#eee8fa}button,input,textarea{font:inherit}input,textarea{width:100%;padding:12px;border:1px solid #e7cbd9;border-radius:12px;margin:6px 0;background:#fffafd;color:#594653}button.action{background:#d98eaf;color:white;border:0;border-radius:12px;padding:11px 16px;margin:5px 3px}nav{display:flex;gap:7px;overflow:auto;padding:8px 0}nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#eee8fa;color:#594653}.hidden{display:none}.item{padding:10px;border-bottom:1px solid #f3e5ec;overflow-wrap:anywhere}.month{display:flex;justify-content:space-between;align-items:center}.small{font-size:13px;opacity:.7}
-</style></head><body>
-<header><div class="sub" id="greet">Welcome back</div><h1>🌷 Iziahchan Notes</h1><div class="sub">Your cozy little student space</div></header>
-<main class="wrap">
-<section id="home">
-<div class="card"><div class="month"><button class="action" onclick="shift(-1)">‹</button><b id="month"></b><button class="action" onclick="shift(1)">›</button></div><div id="calendar" class="grid" style="margin-top:12px"></div></div>
-<div class="grid">
-<button class="tile" onclick="show('notes')">📚 My Notes</button><button class="tile" onclick="show('diary')">📔 Diary</button>
-<button class="tile" onclick="show('planner')">🗓️ Planner</button><button class="tile" onclick="show('savings')">🐷 Savings</button>
-<button class="tile" onclick="show('grades')">🎓 Grade Lister</button><button class="tile" onclick="show('profile')">🌸 Student Profile</button>
-<button class="tile" onclick="show('love')">💗 Love Life</button><button class="tile" onclick="show('meow')">🐱 Meow Corner</button>
-</div></section>
-<section id="notes" class="hidden"><div class="card"><h2>📚 My Notes</h2><input id="ntitle" placeholder="Subject or folder name"><textarea id="nbody" placeholder="Write your notes..."></textarea><button class="action" onclick="save('notes','ntitle','nbody')">Save note</button><div id="noteslist"></div></div></section>
-<section id="diary" class="hidden"><div class="card"><h2>📔 Diary</h2><textarea id="diarybody" placeholder="Write about your day..."></textarea><button class="action" onclick="save('diary','diarydate','diarybody')">Save entry</button><input id="diarydate" type="date"><div id="diarylist"></div></div></section>
-<section id="planner" class="hidden"><div class="card"><h2>🗓️ Planner</h2><input id="ptitle" placeholder="Task"><input id="pdate" type="date"><button class="action" onclick="save('planner','ptitle','pdate')">Add task</button><div id="plannerlist"></div></div></section>
-<section id="savings" class="hidden"><div class="card"><h2>🐷 Savings tracker</h2><input id="goal" type="number" placeholder="Savings goal (₱)"><input id="amount" type="number" placeholder="Amount to add"><button class="action" onclick="money()">Add savings</button><p id="moneytotal">Total: ₱0</p><div id="moneylist"></div></div></section>
-<section id="grades" class="hidden"><div class="card"><h2>🎓 Grade Lister</h2><input id="subject" placeholder="Subject"><input id="grade" type="number" step=".01" placeholder="Grade"><input id="units" type="number" placeholder="Units"><button class="action" onclick="addGrade()">Add grade</button><div id="gradeslist"></div><p id="gwa"></p></div></section>
-<section id="profile" class="hidden"><div class="card"><h2>🌸 Student Profile</h2><input id="fullname" placeholder="Full name"><input id="studentid" placeholder="BU Student ID"><input id="email" placeholder="BU email"><input id="course" placeholder="Course / year / section"><button class="action" onclick="profileSave()">Save profile</button><p id="profileshow"></p></div></section>
-<section id="love" class="hidden"><div class="card"><h2>💗 Love Life</h2><label>Anniversary date</label><input id="anniv" type="date"><label>First met</label><input id="firstmet" type="date"><button class="action" onclick="loveSave()">Save dates</button><p id="loveelapsed"></p></div></section>
-<section id="meow" class="hidden"><div class="card"><h2>🐱 Meow Corner</h2><p>Meow! I'm your little offline study buddy. I can show a few built-in study tips.</p><input id="question" placeholder="Ask me something"><button class="action" onclick="ask()">Ask Meow</button><p id="answer"></p><p class="small">This starter version uses preset offline replies, not a full generative AI model.</p></div></section>
-<button class="action" onclick="show('home')">← Home</button>
-</main>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:'Trebuchet MS',sans-serif;
+ background:#fff7fb;
+ color:#594b5d;
+}
+button,input,textarea{font:inherit}
+button{
+ border:0;
+ border-radius:16px;
+ padding:12px 18px;
+ background:#eac9df;
+ color:#594b5d;
+ cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.hidden{display:none!important}
+.screen{min-height:100vh;padding:25px 18px}
+.center{
+ display:flex;align-items:center;
+ justify-content:center;text-align:center;
+}
+.panel{
+ background:#fff;
+ border:1px solid #f1dce9;
+ border-radius:24px;
+ padding:24px;
+ box-shadow:0 8px 25px #d9b8cc30;
+}
+input,textarea{
+ width:100%;padding:13px;
+ border:1px solid #ead5e3;
+ border-radius:13px;
+ background:#fffafd;
+ margin:8px 0;
+ color:#594b5d;
+}
+h1,h2,h3{color:#9c7093}
+.small{font-size:13px;color:#9b8998}
+#home{max-width:700px;margin:auto}
+.top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin-top:18px;
+}
+.tile{
+ background:#fff;
+ padding:20px 12px;
+ border-radius:20px;
+ text-align:center;
+ border:1px solid #f0dce9;
+ cursor:pointer;
+}
+.tile span{display:block;font-size:27px;margin-bottom:8px}
+.section{margin-top:18px}
+#calendar{
+ display:grid;
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ gap:5px;margin-top:12px;
+}
+.day{
+ background:#fff5fa;
+ border-radius:10px;
+ text-align:center;
+ padding:10px 0;
+ font-size:13px;
+ min-width:0;
+}
+.today{background:#dcb8d7;color:#fff}
+.calendar-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;
+}
+.note{
+ background:#fff8fc;padding:13px;
+ border-radius:14px;margin:8px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro" class="screen center">
+ <div class="panel" style="max-width:390px;width:100%">
+  <div style="font-size:65px">🌷</div>
+  <h1 id="greeting">Good afternoon, Ms. Iziah!</h1>
+  <p>Welcome to your little study space.</p>
+  <p class="small">Your notes, plans, and little achievements live here.</p>
+  <button onclick="showLogin()" style="width:100%">ENTER ✨</button>
+ </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="screen center hidden">
+ <div class="panel" style="max-width:390px;width:100%">
+  <div style="font-size:55px">🔐</div>
+  <h2>Welcome back, Madam!</h2>
+  <p class="small">Please enter your PIN to continue.</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="Enter your PIN">
+  <button onclick="login()" style="width:100%">UNLOCK ♡</button>
+  <p class="small" id="loginMessage">First time? Your default PIN is 1234.</p>
+ </div>
+</div>
+
+<!-- HOME -->
+<div id="dashboard" class="screen hidden">
+ <div id="home">
+  <div class="top">
+   <div>
+    <p class="small">YOUR LITTLE SPACE ♡</p>
+    <h1>Iziahchan Notes 🌸</h1>
+   </div>
+   <button onclick="logout()">🔒</button>
+  </div>
+
+  <div class="panel section">
+   <p class="small">A LITTLE REMINDER</p>
+   <h2>You are doing just fine, Iziah!</h2>
+   <p>One page, one task, one day at a time. ♡</p>
+  </div>
+
+  <div class="panel section">
+   <div class="calendar-head">
+    <button onclick="changeMonth(-1)">‹</button>
+    <h3 id="monthLabel"></h3>
+    <button onclick="changeMonth(1)">›</button>
+   </div>
+   <div id="calendar"></div>
+  </div>
+
+  <div class="grid">
+   <div class="tile" onclick="openSection('notes')"><span>📚</span>My Notes</div>
+   <div class="tile" onclick="openSection('diary')"><span>📔</span>Diary</div>
+   <div class="tile" onclick="openSection('planner')"><span>🗓️</span>Planner</div>
+   <div class="tile" onclick="openSection('grades')"><span>🎓</span>Grade Lister</div>
+   <div class="tile" onclick="openSection('savings')"><span>🐷</span>Savings</div>
+   <div class="tile" onclick="openSection('love')"><span>💗</span>Love Life</div>
+   <div class="tile" onclick="openSection('profile')"><span>👩🏻</span>My Profile</div>
+   <div class="tile" onclick="openSection('music')"><span>🎧</span>Cozy Music</div>
+   <div class="tile" onclick="openSection('photobooth')"><span>📸</span>Photo Booth</div>
+   <div class="tile" onclick="openSection('meow')"><span>🐈</span>Meow AI</div>
+  </div>
+ </div>
+</div>
+
+<!-- GENERAL SECTIONS -->
+<div id="workspace" class="screen hidden">
+ <div style="max-width:700px;margin:auto">
+  <button onclick="goHome()">← HOME</button>
+  <h1 id="sectionTitle"></h1>
+  <div id="sectionContent" class="panel"></div>
+ </div>
+</div>
+
 <script>
-const $=id=>document.getElementById(id), get=k=>JSON.parse(localStorage.getItem(k)||'[]'), put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function show(id){['home','notes','diary','planner','savings','grades','profile','love','meow'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
-let view=new Date();function draw(){ $('month').textContent=view.toLocaleString('en',{month:'long',year:'numeric'});let first=new Date(view.getFullYear(),view.getMonth(),1).getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();$('calendar').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<div class="small">'+x+'</div>').join('')+Array(first).fill('<div></div>').join('')+Array.from({length:days},(_,i)=>'<div class="card" style="padding:8px;text-align:center;margin:0">'+(i+1)+'</div>').join('');}
-function shift(n){view.setMonth(view.getMonth()+n);draw()}draw();let h=new Date().getHours();$('greet').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Ms. Iziah!';
-function save(k,a,b){let arr=get(k);arr.push({a:$(a).value,b:$(b).value});put(k,arr);render(k);$(a).value='';$(b).value='';}
-function render(k){let el=$(k+'list');if(el)el.innerHTML=get(k).map(x=>'<div class="item"><b>'+esc(x.a)+'</b><br>'+esc(x.b)+'</div>').join('')}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-['notes','diary','planner'].forEach(render);
-function money(){let v=Number($('amount').value);if(v>0){let t=Number(localStorage.total||0)+v;localStorage.total=t;$('moneytotal').textContent='Total: ₱'+t.toFixed(2);let a=get('money');a.push(v);put('money',a);$('moneylist').innerHTML=a.map(x=>'<div class="item">+ ₱'+x.toFixed(2)+'</div>').join('');$('amount').value=''}}
-function addGrade(){let a=get('grades');a.push({s:$('subject').value,g:Number($('grade').value),u:Number($('units').value)});put('grades',a);$('gradeslist').innerHTML=a.map(x=>'<div class="item">'+esc(x.s)+' — '+x.g+' ('+x.u+' units)</div>').join('');let units=a.reduce((s,x)=>s+x.u,0),avg=a.reduce((s,x)=>s+x.g*x.u,0)/units;$('gwa').textContent=units?'Weighted average: '+avg.toFixed(2):''}
-function profileSave(){['fullname','studentid','email','course'].forEach(k=>localStorage[k]=$(k).value);$('profileshow').textContent='Saved on this device.'}
-function loveSave(){localStorage.anniv=$('anniv').value;localStorage.firstmet=$('firstmet').value;let d=new Date(localStorage.anniv),now=new Date();let years=now.getFullYear()-d.getFullYear(),months=now.getMonth()-d.getMonth();if(months<0){years--;months+=12}let days=now.getDate()-d.getDate();if(days<0)months--; $('loveelapsed').textContent='Together for '+years+' years and '+months+' months. First met: '+localStorage.firstmet}
-function ask(){let q=$('question').value.toLowerCase();$('answer').textContent=q.includes('study')?'Try 25 minutes of focused study, then take a short break.':q.includes('gwa')?'Your weighted average is based on grade × units, divided by total units.':'Meow! Keep going, one small step at a time. 🐾'}
-</script></body></html>
+const $=id=>document.getElementById(id);
+let currentMonth=new Date().getMonth();
+let currentYear=new Date().getFullYear();
+
+function showLogin(){
+ $('intro').classList.add('hidden');
+ $('login').classList.remove('hidden');
+}
+function login(){
+ const pin=$('pin').value;
+ if(pin===(localStorage.getItem('iziahPin')||'1234')){
+  $('login').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('pin').value='';
+  welcomeSound();
+ }else{
+  $('loginMessage').textContent='Incorrect PIN. Please try again.';
+ }
+}
+function logout(){
+ $('dashboard').classList.add('hidden');
+ $('workspace').classList.add('hidden');
+ $('login').classList.remove('hidden');
+}
+function welcomeSound(){
+ try{
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  [523.25,659.25].forEach((frequency,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.frequency.value=frequency;
+   osc.connect(gain);gain.connect(ctx.destination);
+   gain.gain.setValueAtTime(.001,ctx.currentTime+i*.18);
+   gain.gain.linearRampToValueAtTime(.12,ctx.currentTime+i*.18+.04);
+   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.18+.45);
+   osc.start(ctx.currentTime+i*.18);
+   osc.stop(ctx.currentTime+i*.18+.5);
+  });
+  if('speechSynthesis' in window){
+   setTimeout(()=>{
+    const msg=new SpeechSynthesisUtterance(
+     'Welcome, Madam. Your notes are ready. Please make sure you review them regularly. Thank you!'
+    );
+    msg.rate=.9;msg.pitch=1.05;
+    speechSynthesis.speak(msg);
+   },550);
+  }
+ }catch(e){}
+}
+function drawCalendar(){
+ const first=new Date(currentYear,currentMonth,1).getDay();
+ const count=new Date(currentYear,currentMonth+1,0).getDate();
+ $('monthLabel').textContent=new Date(currentYear,currentMonth).toLocaleDateString('en',{month:'long',year:'numeric'});
+ const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ $('calendar').innerHTML=names.map(x=>`<div class="day small">${x}</div>`).join('');
+ for(let i=0;i<first;i++)$('calendar').innerHTML+='<div></div>';
+ for(let d=1;d<=count;d++){
+  const now=new Date();
+  const isToday=d===now.getDate()&&currentMonth===now.getMonth()&&currentYear===now.getFullYear();
+  $('calendar').innerHTML+=`<div class="day ${isToday?'today':''}">${d}</div>`;
+ }
+}
+function changeMonth(amount){
+ currentMonth+=amount;
+ if(currentMonth<0){currentMonth=11;currentYear--}
+ if(currentMonth>11){currentMonth=0;currentYear++}
+ drawCalendar();
+}
+function openSection(name){
+ $('dashboard').classList.add('hidden');
+ $('workspace').classList.remove('hidden');
+ const titles={
+ notes:'My Notes 📚',diary:'My Diary 📔',planner:'My Planner 🗓️',
+ grades:'Grade Lister 🎓',savings:'Savings Tracker 🐷',
+ love:'Love Life 💗',profile:'Student Profile 👩🏻',
+ music:'Cozy Music 🎧',photobooth:'Photo Booth 📸',meow:'Meow AI 🐈'
+ };
+ $('sectionTitle').textContent=titles[name];
+ const content=$('sectionContent');
+ content.innerHTML='';
+ if(name==='notes'){
+  content.innerHTML=`<h3>Create a note</h3><input id="noteTitle" placeholder="Subject or note title"><textarea id="noteText" placeholder="Write your notes here..."></textarea><input type="file" id="noteFile" accept="image/*,.pdf"><button onclick="saveNote()">Save note ♡</button><div id="noteList"></div>`;
+  showNotes();
+ }else if(name==='diary'){
+  content.innerHTML=`<h3>Dear Diary...</h3><textarea id="diaryText" placeholder="Write about your day..."></textarea><button onclick="saveDiary()">Save entry ♡</button><div id="diaryList"></div>`;
+  showDiary();
+ }else if(name==='planner'){
+  content.innerHTML=`<h3>My tasks</h3><input id="taskText" placeholder="What do you need to do?"><input id="taskDate" type="date"><button onclick="saveTask()">Add task +</button><div id="taskList"></div>`;
+  showTasks();
+ }else if(name==='grades'){
+  content.innerHTML=`<h3>Grade calculator</h3><input id="subject" placeholder="Subject"><input id="grade" type="number" step=".01" placeholder="Grade"><input id="units" type="number" placeholder="Units"><button onclick="saveGrade()">Add grade</button><div id="gradeList"></div><p id="gwa"></p>`;
+  showGrades();
+ }else if(name==='savings'){
+  content.innerHTML=`<h3>My savings</h3><input id="goal" type="number" placeholder="Savings goal"><input id="amount" type="number" placeholder="Amount to add"><button onclick="saveMoney()">Add savings</button><div id="moneyList"></div><p id="totalMoney"></p>`;
+  showMoney();
+ }else if(name==='love'){
+  content.innerHTML=`<h3>Our special dates ♡</h3><label>Anniversary</label><input id="anniversary" type="date"><label>First meeting</label><input id="firstMeeting" type="date"><button onclick="saveLove()">Save dates</button><p id="loveResult"></p>`;
+  $('anniversary').value=localStorage.getItem('anniversary')||'';
+  $('firstMeeting').value=localStorage.getItem('firstMeeting')||'';
+  showLove();
+ }else if(name==='profile'){
+  content.innerHTML=`<h3>Student information</h3><input id="fullName" placeholder="Full name"><input id="studentId" placeholder="BU Student ID"><input id="email" placeholder="BU Email"><input id="course" placeholder="Course, year and section"><label>Profile photo</label><input id="profilePhoto" type="file" accept="image/*"><label>Upload COR</label><input id="cor" type="file" accept="image/*,.pdf"><button onclick="saveProfile()">Save profile</button><p id="profileResult"></p>`;
+  ['fullName','studentId','email','course'].forEach(id=>$(id).value=localStorage.getItem(id)||'');
+ }else if(name==='music'){
+  content.innerHTML=`<h3>Cozy corner ☁️</h3><p>Choose an audio file saved on your phone.</p><input id="audioFile" type="file" accept="audio/*"><audio id="player" controls style="width:100%"></audio>`;
+  $('audioFile').onchange=e=>{if(e.target.files[0])$('player').src=URL.createObjectURL(e.target.files[0])};
+ }else if(name==='photobooth'){
+  content.innerHTML=`<h3>Photo Booth</h3><video id="camera" autoplay playsinline style="width:100%;border-radius:15px"></video><button onclick="startCamera()">Open camera</button><button onclick="takePhoto()">Take photo</button><canvas id="canvas" style="width:100%"></canvas><div id="photos"></div>`;
+ }else if(name==='meow'){
+  content.innerHTML=`<h3>Meow! I'm your calico helper 🐈</h3><p class="small">A simple offline helper, not a full AI model.</p><input id="question" placeholder="Ask me something..."><button onclick="askMeow()">Ask Meow</button><p id="answer"></p>`;
+ }
+}
+function goHome(){
+ $('workspace').classList.add('hidden');
+ $('dashboard').classList.remove('hidden');
+}
+function getData(k){return JSON.parse(localStorage.getItem(k)||'[]')}
+function putData(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function saveNote(){
+ const title=$('noteTitle').value,text=$('noteText').value;
+ if(!title&&!text)return;
+ const notes=getData('notes');
+ notes.push({title,text});
+ putData('notes',notes);showNotes();
+ $('noteTitle').value='';$('noteText').value='';
+}
+function showNotes(){
+ const el=$('noteList');if(!el)return;
+ el.innerHTML=getData('notes').map(n=>`<div class="note"><b>${safe(n.title)}</b><p>${safe(n.text)}</p></div>`).join('');
+}
+function saveDiary(){
+ const entries=getData('diary');entries.push({date:new Date().toLocaleDateString(),text:$('diaryText').value});
+ putData('diary',entries);showDiary();$('diaryText').value='';
+}
+function showDiary(){
+ const el=$('diaryList');if(!el)return;
+ el.innerHTML=getData('diary').map(x=>`<div class="note"><b>${safe(x.date)}</b><p>${safe(x.text)}</p></div>`).join('');
+}
+function saveTask(){
+ const tasks=getData('tasks');tasks.push({text:$('taskText').value,date:$('taskDate').value});
+ putData('tasks',tasks);showTasks();$('taskText').value='';
+}
+function showTasks(){
+ const el=$('taskList');if(!el)return;
+ el.innerHTML=getData('tasks').map(x=>`<div class="note">${safe(x.text)} <span class="small">${safe(x.date)}</span></div>`).join('');
+}
+function saveGrade(){
+ const grades=getData('grades');grades.push({subject:$('subject').value,grade:Number($('grade').value),units:Number($('units').value)});
+ putData('grades',grades);showGrades();
+}
+function showGrades(){
+ const el=$('gradeList');if(!el)return;
+ const grades=getData('grades');
+ el.innerHTML=grades.map(x=>`<div class="note">${safe(x.subject)}: ${x.grade} (${x.units} units)</div>`).join('');
+ const units=grades.reduce((a,x)=>a+x.units,0);
+ const gwa=units?grades.reduce((a,x)=>a+x.grade*x.units,0)/units:0;
+ $('gwa').textContent=units?'Weighted average: '+gwa.toFixed(2):'';
+}
+function saveMoney(){
+ const list=getData('money');list.push(Number($('amount').value)||0);
+ putData('money',list);showMoney();$('amount').value='';
+}
+function showMoney(){
+ const el=$('moneyList');if(!el)return;
+ const total=getData('money').reduce((a,b)=>a+b,0);
+ el.innerHTML=getData('money').map((x,i)=>`<div class="note">Deposit ${i+1}: ₱${x.toFixed(2)}</div>`).join('');
+ $('totalMoney').textContent='Total savings: ₱'+total.toFixed(2);
+}
+function saveLove(){
+ localStorage.setItem('anniversary',$('anniversary').value);
+ localStorage.setItem('firstMeeting',$('firstMeeting').value);
+ showLove();
+}
+function showLove(){
+ const date=localStorage.getItem('anniversary');
+ if(!date||!$('loveResult'))return;
+ const start=new Date(date+'T00:00:00');
+ const now=new Date();
+ let years=now.getFullYear()-start.getFullYear();
+ let months=now.getMonth()-start.getMonth();
+ let days=now.getDate()-start.getDate();
+ if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+ if(months<0){years--;months+=12}
+ $('loveResult').textContent=`Together for ${years} years, ${months} months, and ${days} days. ♡`;
+}
+function saveProfile(){
+ ['fullName','studentId','email','course'].forEach(id=>localStorage.setItem(id,$(id).value));
+ $('profileResult').textContent='Profile saved on this device ♡';
+}
+async function startCamera(){
+ try{$('camera').srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})}
+ catch(e){alert('Camera access is unavailable. Please check permission.')}
+}
+function takePhoto(){
+ const v=$('camera'),c=$('canvas');
+ if(!v.videoWidth)return;
+ c.width=v.videoWidth;c.height=v.videoHeight;
+ c.getContext('2d').drawImage(v,0,0);
+ const img=c.toDataURL('image/png');
+ const a=document.createElement('a');a.href=img;a.download='iziahchan-photo.png';a.click();
+}
+function askMeow(){
+ const q=$('question').value.toLowerCase();
+ let answer='Meow! Keep learning one little step at a time. 🐾';
+ if(q.includes('html'))answer='HTML creates the structure of a webpage!';
+ else if(q.includes('css'))answer='CSS makes your webpage beautiful!';
+ else if(q.includes('c++'))answer='C++ is a programming language. Remember your variables, conditions, loops, and functions!';
+ else if(q.includes('study'))answer='Try studying one topic at a time, then take a short break. You can do it!';
+ else if(q.includes('hello')||q.includes('hi'))answer='Meowww! Hello, Madam! 🐈';
+ $('answer').textContent=answer;
+}
+function safe(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+const hour=new Date().getHours();
+$('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+', Ms. Iziah!';
+drawCalendar();
+</script>
+</body>
+</html>
