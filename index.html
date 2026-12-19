@@ -179,7 +179,7 @@ function showLogin(){
 }
 function login(){
  const pin=$('pin').value;
- if(pin===(localStorage.getItem('iziahPin')||'1234')){
+ if(pin===(localStorage.getItem('iziahPin')||'YOURPIN')){
   $('login').classList.add('hidden');
   $('dashboard').classList.remove('hidden');
   $('pin').value='';
