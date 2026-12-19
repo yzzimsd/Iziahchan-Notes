@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8dce8"><title>Iziahchan Notes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff8fb;color:#594653;font:16px system-ui}header{padding:24px 18px;background:linear-gradient(135deg,#f8dce8,#e8ddfa);border-radius:0 0 28px 28px}h1{margin:0;font-size:25px}.sub{opacity:.75}.wrap{padding:16px;max-width:700px;margin:auto}.card{background:white;border:1px solid #f1dce7;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #9a668015}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile{padding:16px;border:0;border-radius:16px;background:#f9e9f0;color:#684e60;font-weight:650;text-align:left}.tile:nth-child(2n){background:#eee8fa}button,input,textarea{font:inherit}input,textarea{width:100%;padding:12px;border:1px solid #e7cbd9;border-radius:12px;margin:6px 0;background:#fffafd;color:#594653}button.action{background:#d98eaf;color:white;border:0;border-radius:12px;padding:11px 16px;margin:5px 3px}nav{display:flex;gap:7px;overflow:auto;padding:8px 0}nav button{white-space:nowrap;border:0;border-radius:20px;padding:9px 13px;background:#eee8fa;color:#594653}.hidden{display:none}.item{padding:10px;border-bottom:1px solid #f3e5ec;overflow-wrap:anywhere}.month{display:flex;justify-content:space-between;align-items:center}.small{font-size:13px;opacity:.7}
+</style></head><body>
+<header><div class="sub" id="greet">Welcome back</div><h1>🌷 Iziahchan Notes</h1><div class="sub">Your cozy little student space</div></header>
+<main class="wrap">
+<section id="home">
+<div class="card"><div class="month"><button class="action" onclick="shift(-1)">‹</button><b id="month"></b><button class="action" onclick="shift(1)">›</button></div><div id="calendar" class="grid" style="margin-top:12px"></div></div>
+<div class="grid">
+<button class="tile" onclick="show('notes')">📚 My Notes</button><button class="tile" onclick="show('diary')">📔 Diary</button>
+<button class="tile" onclick="show('planner')">🗓️ Planner</button><button class="tile" onclick="show('savings')">🐷 Savings</button>
+<button class="tile" onclick="show('grades')">🎓 Grade Lister</button><button class="tile" onclick="show('profile')">🌸 Student Profile</button>
+<button class="tile" onclick="show('love')">💗 Love Life</button><button class="tile" onclick="show('meow')">🐱 Meow Corner</button>
+</div></section>
+<section id="notes" class="hidden"><div class="card"><h2>📚 My Notes</h2><input id="ntitle" placeholder="Subject or folder name"><textarea id="nbody" placeholder="Write your notes..."></textarea><button class="action" onclick="save('notes','ntitle','nbody')">Save note</button><div id="noteslist"></div></div></section>
+<section id="diary" class="hidden"><div class="card"><h2>📔 Diary</h2><textarea id="diarybody" placeholder="Write about your day..."></textarea><button class="action" onclick="save('diary','diarydate','diarybody')">Save entry</button><input id="diarydate" type="date"><div id="diarylist"></div></div></section>
+<section id="planner" class="hidden"><div class="card"><h2>🗓️ Planner</h2><input id="ptitle" placeholder="Task"><input id="pdate" type="date"><button class="action" onclick="save('planner','ptitle','pdate')">Add task</button><div id="plannerlist"></div></div></section>
+<section id="savings" class="hidden"><div class="card"><h2>🐷 Savings tracker</h2><input id="goal" type="number" placeholder="Savings goal (₱)"><input id="amount" type="number" placeholder="Amount to add"><button class="action" onclick="money()">Add savings</button><p id="moneytotal">Total: ₱0</p><div id="moneylist"></div></div></section>
+<section id="grades" class="hidden"><div class="card"><h2>🎓 Grade Lister</h2><input id="subject" placeholder="Subject"><input id="grade" type="number" step=".01" placeholder="Grade"><input id="units" type="number" placeholder="Units"><button class="action" onclick="addGrade()">Add grade</button><div id="gradeslist"></div><p id="gwa"></p></div></section>
+<section id="profile" class="hidden"><div class="card"><h2>🌸 Student Profile</h2><input id="fullname" placeholder="Full name"><input id="studentid" placeholder="BU Student ID"><input id="email" placeholder="BU email"><input id="course" placeholder="Course / year / section"><button class="action" onclick="profileSave()">Save profile</button><p id="profileshow"></p></div></section>
+<section id="love" class="hidden"><div class="card"><h2>💗 Love Life</h2><label>Anniversary date</label><input id="anniv" type="date"><label>First met</label><input id="firstmet" type="date"><button class="action" onclick="loveSave()">Save dates</button><p id="loveelapsed"></p></div></section>
+<section id="meow" class="hidden"><div class="card"><h2>🐱 Meow Corner</h2><p>Meow! I'm your little offline study buddy. I can show a few built-in study tips.</p><input id="question" placeholder="Ask me something"><button class="action" onclick="ask()">Ask Meow</button><p id="answer"></p><p class="small">This starter version uses preset offline replies, not a full generative AI model.</p></div></section>
+<button class="action" onclick="show('home')">← Home</button>
+</main>
+<script>
+const $=id=>document.getElementById(id), get=k=>JSON.parse(localStorage.getItem(k)||'[]'), put=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function show(id){['home','notes','diary','planner','savings','grades','profile','love','meow'].forEach(x=>$(x).classList.toggle('hidden',x!==id));}
+let view=new Date();function draw(){ $('month').textContent=view.toLocaleString('en',{month:'long',year:'numeric'});let first=new Date(view.getFullYear(),view.getMonth(),1).getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();$('calendar').innerHTML=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>'<div class="small">'+x+'</div>').join('')+Array(first).fill('<div></div>').join('')+Array.from({length:days},(_,i)=>'<div class="card" style="padding:8px;text-align:center;margin:0">'+(i+1)+'</div>').join('');}
+function shift(n){view.setMonth(view.getMonth()+n);draw()}draw();let h=new Date().getHours();$('greet').textContent='Good '+(h<12?'morning':h<18?'afternoon':'evening')+', Ms. Iziah!';
+function save(k,a,b){let arr=get(k);arr.push({a:$(a).value,b:$(b).value});put(k,arr);render(k);$(a).value='';$(b).value='';}
+function render(k){let el=$(k+'list');if(el)el.innerHTML=get(k).map(x=>'<div class="item"><b>'+esc(x.a)+'</b><br>'+esc(x.b)+'</div>').join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['notes','diary','planner'].forEach(render);
+function money(){let v=Number($('amount').value);if(v>0){let t=Number(localStorage.total||0)+v;localStorage.total=t;$('moneytotal').textContent='Total: ₱'+t.toFixed(2);let a=get('money');a.push(v);put('money',a);$('moneylist').innerHTML=a.map(x=>'<div class="item">+ ₱'+x.toFixed(2)+'</div>').join('');$('amount').value=''}}
+function addGrade(){let a=get('grades');a.push({s:$('subject').value,g:Number($('grade').value),u:Number($('units').value)});put('grades',a);$('gradeslist').innerHTML=a.map(x=>'<div class="item">'+esc(x.s)+' — '+x.g+' ('+x.u+' units)</div>').join('');let units=a.reduce((s,x)=>s+x.u,0),avg=a.reduce((s,x)=>s+x.g*x.u,0)/units;$('gwa').textContent=units?'Weighted average: '+avg.toFixed(2):''}
+function profileSave(){['fullname','studentid','email','course'].forEach(k=>localStorage[k]=$(k).value);$('profileshow').textContent='Saved on this device.'}
+function loveSave(){localStorage.anniv=$('anniv').value;localStorage.firstmet=$('firstmet').value;let d=new Date(localStorage.anniv),now=new Date();let years=now.getFullYear()-d.getFullYear(),months=now.getMonth()-d.getMonth();if(months<0){years--;months+=12}let days=now.getDate()-d.getDate();if(days<0)months--; $('loveelapsed').textContent='Together for '+years+' years and '+months+' months. First met: '+localStorage.firstmet}
+function ask(){let q=$('question').value.toLowerCase();$('answer').textContent=q.includes('study')?'Try 25 minutes of focused study, then take a short break.':q.includes('gwa')?'Your weighted average is based on grade × units, divided by total units.':'Meow! Keep going, one small step at a time. 🐾'}
+</script></body></html>
