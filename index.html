@@ -92,14 +92,6 @@ h1,h2,h3{color:#9c7093}
 }
 </style>
 </head>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.log("Offline setup:", error));
-  });
-}
-</script>
 
 <body>
 
@@ -394,6 +386,15 @@ function safe(s){
 const hour=new Date().getHours();
 $('greeting').textContent=(hour<12?'Good morning':hour<18?'Good afternoon':'Good evening')+', Ms. Iziah!';
 drawCalendar();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log("Offline setup:", error));
+  });
+}
 </script>
 </body>
 </html>
